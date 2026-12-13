@@ -1,0 +1,40 @@
+name: Create release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "27"
+          cache: maven
+
+      - name: Build Windows distribution
+        run: mvn --batch-mode --no-transfer-progress -Drevision="${GITHUB_REF_NAME#v}" clean package
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          body: |
+            ## File Organizer for Windows
+
+            Download the `FileOrganizer-*-windows.zip` asset for the ready-to-use Windows distribution. It contains the application JAR, configuration files, and Windows service files.
+
+            Extract the ZIP, then run the application JAR with Java 27 or later. To install it as a Windows service, see `winservice/README.md` in the ZIP.
+
+            GitHub also provides source code archives below if you want the project source instead.
+          files: module/distribution/target/FileOrganizer-*-windows.zip
+          fail_on_unmatched_files: true
