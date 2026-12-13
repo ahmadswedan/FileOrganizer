@@ -9,7 +9,7 @@
     <version>${revision}</version>
     <packaging>pom</packaging>
     <modules>
-        <module>module/Files</module>
+        <module>module/filesutils</module>
         <module>module/services</module>
         <module>module/pom</module>
         <module>module/distribution</module>
