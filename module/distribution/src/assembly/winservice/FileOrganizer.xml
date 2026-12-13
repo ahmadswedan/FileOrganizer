@@ -13,5 +13,5 @@
   <arguments>-DLOG_FILE=logs/file-organizer.log -DLOG_LEVEL=DEBUG -Dlogging.config=config/logback.xml -jar "jar\FileOrganizer-services-1.0-SNAPSHOT.jar" --spring.config.additional-location=file:config/</arguments>
   <logpath>logs</logpath>
   <!-- The log mode for the service. In this case, we are using rolling logs. -->
-  <log mode="roll"></log>
+  <log mode="roll"/>
 </service>
