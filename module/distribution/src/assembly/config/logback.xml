@@ -1,4 +1,5 @@
 <configuration>
+    <!-- Define a file appender that writes log messages to a file. The file path is determined by the LOG_FILE environment variable, defaulting to logs/file-organizer.log if not set. -->
     <appender name="FILE" class="ch.qos.logback.core.FileAppender">
         <file>${LOG_FILE:-logs/file-organizer.log}</file>
         <append>true</append>
@@ -6,13 +7,13 @@
             <pattern>%date %-5level %logger - %msg%n</pattern>
         </encoder>
     </appender>
-
+    <!-- Console appender for logging to the console. This is useful for debugging and development purposes. -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <pattern>%date %-5level %logger - %msg%n</pattern>
         </encoder>
     </appender>
-
+    <!-- Set the root log level based on the LOG_LEVEL environment variable, defaulting to DEBUG if not set. -->
     <root level="${LOG_LEVEL:-DEBUG}">
         <appender-ref ref="FILE"/>
         <appender-ref ref="CONSOLE"/>
