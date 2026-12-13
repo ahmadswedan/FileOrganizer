@@ -45,8 +45,8 @@ module/distribution/target/
 Push a version tag to create a GitHub Release with a Windows distribution ZIP and usage instructions:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag 1.0.0
+git push origin 1.0.0
 ```
 
 Replace `v1.0.0` with the version you are releasing. Tags with or without the `v` prefix are supported. To publish an existing tag, open **Actions → Create release → Run workflow** and select that tag. The release page is `https://github.com/ahmadswedan/FileOrganizer/releases`; its latest-release shortcut is `https://github.com/ahmadswedan/FileOrganizer/releases/latest`. GitHub also provides source-code ZIP and TAR archives automatically.
