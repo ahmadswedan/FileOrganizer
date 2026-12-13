@@ -9,12 +9,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
+import java.util.stream.Stream;
 
 @Slf4j
 public class DuplicateFinder {
 
+    // List to store the paths of duplicate files found during the search
     private List<String> duplicates = new ArrayList<>();
 
+    /**
+     * Finds files with matching content by comparing their SHA-256 hashes.
+     *
+     * @param root The directory tree to search.
+     * @param stopRequested Supplies whether the search should stop before processing the next file.
+     * @return The paths of files identified as duplicates.
+     */
     public List<String> findDuplicates(Path root, BooleanSupplier stopRequested) {
         List<String> duplicateFiles = new ArrayList<>();
         try {
@@ -25,38 +34,28 @@ public class DuplicateFinder {
             List<Path> duplicates =
                     new ArrayList<>();
 
-            Files.walk(root)
-                    .filter(Files::isRegularFile)
-                    .forEach(file -> {
-
-                        if (stopRequested.getAsBoolean()) {
-                            log.info("Duplicate finding process stopped by user.");
-                            return;
-                        }
-
-                        try {
-                            log.debug("Processing file: {}", file.getFileName());
-                            String hash =
-                                    HashUtils
-                                            .sha256(file);
-
-                            if (hashes
-                                    .containsKey(hash)) {
-
-                                duplicates.add(file);
-
-                            } else {
-
-                                hashes.put(
-                                        hash,
-                                        file);
+            try (Stream<Path> paths = Files.walk(root)) {
+                paths.filter(Files::isRegularFile)
+                        .forEach(file -> {
+                            if (stopRequested.getAsBoolean()) {
+                                log.info("Duplicate finding process stopped by user.");
+                                return;
                             }
 
-                        } catch (Exception e) {
-                            log.error("Error occurred while processing file: {}", file, e);
-                        }
-                    });
+                            try {
+                                log.debug("Processing file: {}", file.getFileName());
+                                String hash = HashUtils.sha256(file);
 
+                                if (hashes.containsKey(hash)) {
+                                    duplicates.add(file);
+                                } else {
+                                    hashes.put(hash, file);
+                                }
+                            } catch (Exception e) {
+                                log.error("Error occurred while processing file: {}", file, e);
+                            }
+                        });
+            }
             if (duplicates.isEmpty()) {
                 return duplicateFiles;
             }
@@ -71,6 +70,12 @@ public class DuplicateFinder {
         return duplicateFiles;
     }
 
+    /**
+     * Deletes the duplicates found by the most recent search when deletion is enabled.
+     *
+     * @param deleteDuplicates Whether the identified duplicate files should be deleted.
+     * @return The paths of duplicate files successfully deleted.
+     */
     public List<String> deleteDuplicates(boolean deleteDuplicates) {
         List<String> deletedFiles = new ArrayList<>();
 

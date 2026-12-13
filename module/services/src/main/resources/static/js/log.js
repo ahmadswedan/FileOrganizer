@@ -1,3 +1,6 @@
+/**
+ * Loads the application log and displays its contents.
+ */
 document.getElementById("showLogButton").addEventListener("click", async () => {
     const logOutput = document.getElementById("logOutput");
     logOutput.textContent = "Loading log...";
@@ -5,7 +8,8 @@ document.getElementById("showLogButton").addEventListener("click", async () => {
     try {
         const response = await fetch("api/files/log");
         if (!response.ok) {
-            throw new Error(`Failed to load log (HTTP ${response.status}).`);
+            logOutput.textContent = `Failed to load log (HTTP ${response.status}).`;
+            return;
         }
         logOutput.textContent = await response.text();
     } catch (error) {
@@ -14,6 +18,9 @@ document.getElementById("showLogButton").addEventListener("click", async () => {
 });
 
 
+/**
+ * Clears the application log after user confirmation.
+ */
 document.getElementById("clearLogButton").addEventListener("click", async () => {
     if (!confirm("Are you sure you want to clear the log?")) return;
 
@@ -24,7 +31,8 @@ document.getElementById("clearLogButton").addEventListener("click", async () => 
             method: "POST"
         });
         if (!response.ok) {
-            throw new Error(`Failed to clear log (HTTP ${response.status}).`);
+            logOutput.textContent = `Failed to clear log (HTTP ${response.status}).`;
+            return;
         }
         logOutput.textContent = "Log cleared.";
     } catch (error) {

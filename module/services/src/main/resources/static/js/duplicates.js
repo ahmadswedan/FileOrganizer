@@ -1,12 +1,20 @@
+/** Button that starts searching for duplicate files. */
 const findDuplicatesButton = document.getElementById("findDuplicatesButton");
+/** Button that requests stopping the active duplicate search. */
 const stopFindDuplicatesButton = document.getElementById("stopFindDuplicatesButton");
+/** Element that displays the duplicate search duration. */
 const findDuplicatesTimer = document.getElementById("findDuplicatesTimer");
+/** Element that displays duplicate search status and results. */
 const findDuplicatesResult = document.getElementById("findDuplicatesResult");
+/** List element that displays paths of duplicate files. */
 const findDuplicatesFiles = document.getElementById("findDuplicatesFiles");
 
 let activeFindDuplicatesTaskId = null;
 let stopFindDuplicatesWasRequested = false;
 
+/**
+ * Searches the selected folder for duplicate files and displays the results.
+ */
 findDuplicatesButton.addEventListener("click", async () => {
     const path = document.getElementById("findDuplicatesfolderPath").value.trim();
     const startedAt = performance.now();
@@ -40,7 +48,9 @@ findDuplicatesButton.addEventListener("click", async () => {
         );
 
         if (!startResponse.ok) {
-            throw new Error(await startResponse.text());
+            findDuplicatesResult.textContent =
+                "Error. Please check the path and server logs for more details.";
+            return;
         }
 
         const findDuplicatesQuery = new URLSearchParams({ folderPath: path, taskId });
@@ -82,6 +92,9 @@ findDuplicatesButton.addEventListener("click", async () => {
     }
 });
 
+/**
+ * Sends a stop request for the active duplicate search.
+ */
 stopFindDuplicatesButton.addEventListener("click", async () => {
     if (!activeFindDuplicatesTaskId) return;
 
@@ -95,7 +108,8 @@ stopFindDuplicatesButton.addEventListener("click", async () => {
         );
 
         if (!response.ok) {
-            throw new Error(await response.text());
+            findDuplicatesResult.textContent = `Error. please check the path and server logs for more details.`;
+            return;
         }
 
         stopFindDuplicatesWasRequested = true;
@@ -109,12 +123,17 @@ stopFindDuplicatesButton.addEventListener("click", async () => {
     }
 });
 
+/** Button that deletes the duplicate files found by the search. */
 const deleteDuplicatesButton = document.getElementById("deleteDuplicatesButton");
+/** Button that cancels the pending duplicate deletion. */
 const cancelDuplicateDeletionButton = document.getElementById("cancelDuplicateDeletionButton");
 
 let duplicateFolderPath = "";
 let foundDuplicatesCount = 0;
 
+/**
+ * Cancels duplicate deletion and reports how many duplicates were found.
+ */
 cancelDuplicateDeletionButton.addEventListener("click", () => {
     deleteDuplicatesButton.hidden = true;
     cancelDuplicateDeletionButton.hidden = true;
@@ -122,6 +141,9 @@ cancelDuplicateDeletionButton.addEventListener("click", () => {
         `Cancelled. No files were deleted. ${foundDuplicatesCount} duplicate file(s) found.`;
 });
 
+/**
+ * Deletes the found duplicates after the user confirms the action.
+ */
 deleteDuplicatesButton.addEventListener("click", async () => {
     const confirmed = window.confirm(
         `Are you sure you want to delete ${foundDuplicatesCount} duplicate files?`
@@ -140,7 +162,10 @@ deleteDuplicatesButton.addEventListener("click", async () => {
             `api/files/start?${startQuery}`,
             { method: "POST" }
         );
-        if (!startResponse.ok) throw new Error(await startResponse.text());
+        if (!startResponse.ok) {
+            findDuplicatesResult.textContent = `Error. please check the path and server logs for more details.`;
+            return;
+        }
 
         const query = new URLSearchParams({
             folderPath: duplicateFolderPath,
@@ -151,7 +176,10 @@ deleteDuplicatesButton.addEventListener("click", async () => {
             `api/files/deleteDuplicates?${query}`,
             { method: "POST" }
         );
-        if (!response.ok) throw new Error(await response.text());
+        if (!response.ok) {
+            findDuplicatesResult.textContent = `Error. please check the path and server logs for more details.`;
+            return;
+        }
 
         const deletedFiles = await response.json();
 

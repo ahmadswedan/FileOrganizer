@@ -1,4 +1,7 @@
 
+/**
+ * Clears the sorting results, duration, and file list.
+ */
     document.getElementById("clearsorterfolder").addEventListener("click", () => {
     document.getElementById("sorterResult").textContent = "";
     document.getElementById("sorterTimer").textContent = "";
@@ -8,6 +11,9 @@
 
 
 
+/**
+ * Clears the flattening results, duration, and file list.
+ */
     document.getElementById("clearflattenfolder").addEventListener("click", () => {
     document.getElementById("flattenResult").textContent = "";
     document.getElementById("flattenTimer").textContent = "";
@@ -17,6 +23,9 @@
 
 
 
+/**
+ * Clears the duplicate search results, duration, and file list.
+ */
     document.getElementById("clearDuplicatesButton").addEventListener("click", () => {
     document.getElementById("findDuplicatesResult").textContent = "";
     document.getElementById("findDuplicatesTimer").textContent = "";

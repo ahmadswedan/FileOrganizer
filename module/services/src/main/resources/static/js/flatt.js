@@ -1,12 +1,20 @@
+/** Button that starts flattening nested folders. */
 const flattenButton = document.getElementById("flattenButton");
+/** Button that requests stopping the active flattening operation. */
 const stopFlattenButton = document.getElementById("stopFlattenButton");
+/** Element that displays the flattening duration. */
 const flattenTimer = document.getElementById("flattenTimer");
+/** Element that displays flattening status and results. */
 const flattenResult = document.getElementById("flattenResult");
+/** List element that displays the paths of flattened files. */
 const flattenFiles = document.getElementById("flattenFiles");
 
 let activeFlattenTaskId = null;
 let stopFlattenWasRequested = false;
 
+/**
+ * Starts flattening the selected folder and displays progress and results.
+ */
 flattenButton.addEventListener("click", async () => {
     const path = document.getElementById("flattenfolderPath").value.trim();
     const startedAt = performance.now();
@@ -40,7 +48,9 @@ flattenButton.addEventListener("click", async () => {
         );
 
         if (!startResponse.ok) {
-            throw new Error(await startResponse.text());
+            flattenResult.textContent =
+                "Error. Please check the path and server logs for more details.";
+            return;
         }
 
         const flattenQuery = new URLSearchParams({ folderPath: path, taskId });
@@ -77,6 +87,9 @@ flattenButton.addEventListener("click", async () => {
     }
 });
 
+/**
+ * Sends a stop request for the active flattening task.
+ */
 stopFlattenButton.addEventListener("click", async () => {
     if (!activeFlattenTaskId) return;
 
@@ -90,7 +103,8 @@ stopFlattenButton.addEventListener("click", async () => {
         );
 
         if (!response.ok) {
-            throw new Error(await response.text());
+            flattenResult.textContent = `Error. please check the path and server logs for more details.`;
+            return;
         }
 
         stopFlattenWasRequested = true;

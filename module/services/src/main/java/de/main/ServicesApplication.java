@@ -6,9 +6,14 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication(scanBasePackages = "de")
 public class ServicesApplication {
 
-	public static void main(String[] args) {
+    /**
+     * Starts the Spring Boot application.
+     *
+     * @param args Command-line arguments passed to the application.
+     */
+    static void main(String[] args) {
 
-		SpringApplication.run(ServicesApplication.class, args);
-	}
+        SpringApplication.run(ServicesApplication.class, args);
+    }
 
 }
