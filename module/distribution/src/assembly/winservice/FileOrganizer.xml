@@ -10,7 +10,7 @@
   <!-- The working directory for the service. This is where the service will look for files and where it will write logs. -->
   <workingdirectory>..</workingdirectory>
   <!-- The arguments to pass to the executable. In this case, we are passing the path to the JAR file and any necessary arguments for the application. -->
-  <arguments>-DLOG_FILE=../logs/file-organizer.log -DLOG_LEVEL=DEBUG -Dlogging.config=../config/logback.xml -jar "..\jar\FileOrganizer-services-1.0-SNAPSHOT.jar" --spring.config.additional-location=../config/</arguments>
+  <arguments>-DLOG_FILE=../logs/file-organizer.log -DLOG_LEVEL=DEBUG -Dlogging.config=../config/logback.xml -jar "..\jar\FileOrganizer-services-${project.version}.jar" --spring.config.additional-location=../config/</arguments>
   <logpath>../logs</logpath>
   <!-- The log mode for the service. In this case, we are using rolling logs. -->
   <log mode="roll"/>

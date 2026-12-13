@@ -31,7 +31,7 @@ mvn clean package
 The service JAR is created at:
 
 ```text
-module/services/target/FileOrganizer-services-1.0-SNAPSHOT.jar
+module/services/target/FileOrganizer-services-<version>.jar
 ```
 
 The Windows distribution ZIP is created under:
@@ -45,7 +45,7 @@ module/distribution/target/
 After building, start the application from the repository root:
 
 ```bash
-java -jar module/services/target/FileOrganizer-services-1.0-SNAPSHOT.jar
+java -jar module/services/target/FileOrganizer-services-<version>.jar
 ```
 
 Open the application in your browser:
