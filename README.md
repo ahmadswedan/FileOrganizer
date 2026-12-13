@@ -49,7 +49,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Replace `v1.0.0` with the version you are releasing. The release page is `https://github.com/ahmadswedan/FileOrganizer/releases`; its latest-release shortcut is `https://github.com/ahmadswedan/FileOrganizer/releases/latest`. GitHub also provides source-code ZIP and TAR archives automatically.
+Replace `v1.0.0` with the version you are releasing. Tags with or without the `v` prefix are supported. To publish an existing tag, open **Actions → Create release → Run workflow** and select that tag. The release page is `https://github.com/ahmadswedan/FileOrganizer/releases`; its latest-release shortcut is `https://github.com/ahmadswedan/FileOrganizer/releases/latest`. GitHub also provides source-code ZIP and TAR archives automatically.
 
 ## Run the application
 
