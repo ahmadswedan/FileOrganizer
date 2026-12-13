@@ -1,5 +1,5 @@
 ../../README.md
-module/services/target/
+/module/*/target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
