@@ -1,4 +1,4 @@
-package de.properties;
+package de.aks.properties;
 
 import lombok.Getter;
 import lombok.Setter;

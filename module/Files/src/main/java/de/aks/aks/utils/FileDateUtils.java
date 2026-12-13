@@ -1,4 +1,4 @@
-package de.utils;
+package de.aks.aks.utils;
 
 import lombok.extern.slf4j.Slf4j;
 

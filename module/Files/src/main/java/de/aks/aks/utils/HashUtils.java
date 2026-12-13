@@ -1,4 +1,4 @@
-package de.utils;
+package de.aks.aks.utils;
 
 import java.io.IOException;
 import java.io.InputStream;

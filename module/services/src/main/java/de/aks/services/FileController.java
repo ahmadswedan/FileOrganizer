@@ -1,9 +1,9 @@
-package de.services;
+package de.aks.services;
 
-import de.properties.FileOrganizerProperties;
-import de.utils.DateSorter;
-import de.utils.DuplicateFinder;
-import de.utils.FolderFlattener;
+import de.aks.properties.FileOrganizerProperties;
+import de.aks.aks.utils.DateSorter;
+import de.aks.aks.utils.DuplicateFinder;
+import de.aks.aks.utils.FolderFlattener;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

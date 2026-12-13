@@ -1,4 +1,4 @@
-package de.main;
+package de.aks.main;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
