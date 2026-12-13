@@ -1,11 +1,17 @@
 <service>
+  <!-- The unique identifier for the service. This is used to identify the service in the Windows Service Manager. -->
   <id>FileOrganizer</id>
+  <!-- The display name for the service. This is what will be shown in the Windows Service Manager. -->
   <name>FileOrganizer Service</name>
+  <!-- A brief description of the service. This is what will be shown in the Windows Service Manager when viewing the service properties. -->
   <description>Service for organizing files</description>
-
+  <!-- The path to the executable that will be run when the service starts. -->
   <executable>java.exe</executable>
+  <!-- The working directory for the service. This is where the service will look for files and where it will write logs. -->
   <workingdirectory>..</workingdirectory>
-  <arguments>-DLOG_FILE=logs/file-organizer.log -DLOG_LEVEL=DEBUG -Dlogging.config=config/logback.xml -jar "jar\FileOrganizer-services-1.0-SNAPSHOT.jar" --spring.config.additional-location=file:config/</arguments>
-  <logpath>logs</logpath>
-  <log mode="roll"></log>
+  <!-- The arguments to pass to the executable. In this case, we are passing the path to the JAR file and any necessary arguments for the application. -->
+  <arguments>-DLOG_FILE=../logs/file-organizer.log -DLOG_LEVEL=DEBUG -Dlogging.config=../config/logback.xml -jar "..\jar\FileOrganizer-services-1.0-SNAPSHOT.jar" --spring.config.additional-location=../config/</arguments>
+  <logpath>../logs</logpath>
+  <!-- The log mode for the service. In this case, we are using rolling logs. -->
+  <log mode="roll"/>
 </service>

@@ -1,9 +1,9 @@
-package de.services;
+package de.aks.services;
 
-import de.properties.FileOrganizerProperties;
-import de.utils.DateSorter;
-import de.utils.DuplicateFinder;
-import de.utils.FolderFlattener;
+import de.aks.properties.FileOrganizerProperties;
+import de.aks.aks.utils.DateSorter;
+import de.aks.aks.utils.DuplicateFinder;
+import de.aks.aks.utils.FolderFlattener;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,15 +23,32 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @RestController
 public class FileController {
 
+    /**
+     * Tracks stop requests for active file-processing tasks.
+     */
     private final ConcurrentMap<String, AtomicBoolean> filesTasks =
             new ConcurrentHashMap<>();
 
+    /**
+     * Provides the configured file-operation and logging settings.
+     */
     private final FileOrganizerProperties properties;
 
+    /**
+     * Creates the file controller with the application configuration.
+     *
+     * @param properties The application configuration.
+     */
     public FileController(FileOrganizerProperties properties) {
         this.properties = properties;
     }
 
+    /**
+     * Registers a task so it can be stopped while it is running.
+     *
+     * @param taskId The unique identifier of the task.
+     * @return An empty successful response.
+     */
     @PostMapping("/api/files/start")
     public ResponseEntity<Void> startSorter(
             @RequestParam("taskId") String taskId) {
@@ -39,6 +56,12 @@ public class FileController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * Requests that the task with the given identifier stop processing.
+     *
+     * @param taskId The unique identifier of the task.
+     * @return An empty successful response.
+     */
     @PostMapping("/api/files/stop")
     public ResponseEntity<Void> stopSorter(
             @RequestParam("taskId") String taskId) {
@@ -51,6 +74,12 @@ public class FileController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * Reads the configured application log.
+     *
+     * @return The log contents, or a not-found response if the log file is absent.
+     * @throws IOException If the log file cannot be read.
+     */
     @GetMapping(
             value = "/api/files/log",
             produces = MediaType.TEXT_PLAIN_VALUE)
@@ -64,6 +93,12 @@ public class FileController {
         return ResponseEntity.ok(Files.readString(logFile));
     }
 
+    /**
+     * Clears the configured application log.
+     *
+     * @return An empty successful response, or a not-found response if the log is absent.
+     * @throws IOException If the log file cannot be cleared.
+     */
     @PostMapping("/api/files/log/clear")
     public ResponseEntity<Void> clearLog() throws IOException {
         Path logFile = Path.of(properties.getLog().getFile());
@@ -80,6 +115,15 @@ public class FileController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * Sorts files in the requested folder by their file dates.
+     *
+     * @param folderPath The path to the folder containing files to sort.
+     * @param taskId The unique identifier of the registered task.
+     * @param dataFormat The date pattern used to create destination folder names.
+     * @return The names of files successfully sorted, or a bad-request response for an unknown task.
+     * @throws Exception If the sorting operation fails.
+     */
     @PostMapping("/api/files/sorter")
     public ResponseEntity<List<String>> sorter(
             @RequestParam("folderPath") String folderPath,
@@ -111,6 +155,14 @@ public class FileController {
         }
     }
 
+    /**
+     * Moves files from nested folders into the requested root folder.
+     *
+     * @param folderPath The path to the folder to flatten.
+     * @param taskId The unique identifier of the registered task.
+     * @return The paths of files successfully moved, or a bad-request response for an unknown task.
+     * @throws IOException If the flattening operation fails.
+     */
     @PostMapping("/api/files/flatten")
     public ResponseEntity<List<String>> flatten(
             @RequestParam("folderPath") String folderPath,
@@ -134,6 +186,13 @@ public class FileController {
         }
     }
 
+    /**
+     * Finds duplicate files under the requested folder.
+     *
+     * @param folderPath The path to the folder to search.
+     * @param taskId The unique identifier of the registered task.
+     * @return The paths of duplicate files, or a bad-request response for an unknown task.
+     */
     @PostMapping("/api/files/findDuplicates")
     public ResponseEntity<List<String>> findDuplicates(
             @RequestParam("folderPath") String folderPath,
@@ -157,6 +216,13 @@ public class FileController {
         }
     }
 
+    /**
+     * Finds and deletes duplicate files under the requested folder.
+     *
+     * @param folderPath The path to the folder to search.
+     * @param taskId The unique identifier of the registered task.
+     * @return The paths of deleted duplicate files, or a bad-request response for an unknown task.
+     */
     @PostMapping("/api/files/deleteDuplicates")
     public ResponseEntity<List<String>> deleteDuplicates(
             @RequestParam("folderPath") String folderPath,

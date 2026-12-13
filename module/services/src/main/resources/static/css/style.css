@@ -1,3 +1,4 @@
+/* Establish the page's base typography and stacking context for the backdrop. */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -6,6 +7,7 @@ body {
     isolation: isolate;
 }
 
+/* Keep the decorative image behind all content without intercepting interaction. */
 body::before {
     content: "";
     position: fixed;
@@ -16,6 +18,7 @@ body::before {
     pointer-events: none;
 }
 
+/* Brand banner: align the logo and welcome text inside a dark framed panel. */
 .page-header {
     display: flex;
     align-items: center;
@@ -28,6 +31,7 @@ body::before {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* Prevent the logo from shrinking and keep its full image inside the frame. */
 .brand-logo {
     display: block;
     width: 140px;
@@ -48,6 +52,7 @@ body::before {
 }
 
 @media (max-width: 700px) {
+    /* Reduce banner spacing and logo size on narrow screens. */
     .page-header {
         gap: 14px;
         margin: 14px;
@@ -60,7 +65,7 @@ body::before {
     }
 }
 
-
+/* Shared input appearance; later input rules below refine sizing and spacing. */
 .controls input {
     display: block;
     width: 100%;
@@ -77,6 +82,7 @@ body::before {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+/* Make keyboard focus visible while matching the application's accent color. */
 .controls input:focus {
     outline: none;
     border-color: #d62839;
@@ -85,6 +91,7 @@ body::before {
 
 
 
+/* Common button shape, typography, interaction feedback, and keyboard focus. */
 button {
     min-height: 44px;
     padding: 10px 16px !important;
@@ -112,7 +119,7 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
-
+/* Labels and helper text clarify what path each operation expects. */
 .path-label,
 .controls > label {
     display: block;
@@ -122,6 +129,7 @@ button:focus-visible {
     font-weight: 700;
 }
 
+/* Keep supporting text readable and visually distinct from control labels. */
 .path-hint {
     margin: 0 0 12px;
     color: #526174;
@@ -129,6 +137,7 @@ button:focus-visible {
     line-height: 1.5;
 }
 
+/* Refine the shared path-input dimensions for the operation panels. */
 .controls input {
     min-height: 56px;
     padding: 14px 16px;
@@ -136,7 +145,7 @@ button:focus-visible {
     font-size: 17px;
 }
 
-
+/* Dark panel styling for the activity log's controls and output area. */
 .log-controls,
 .log-results {
     border-color: rgba(214, 40, 57, 0.45);
@@ -145,6 +154,7 @@ button:focus-visible {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
+/* Heading and log text colors and spacing. */
 .log-controls h2,
 .log-results h2 {
     margin: 0 0 10px;
@@ -152,6 +162,7 @@ button:focus-visible {
 }
 
 
+/* Keep log actions together when possible and allow wrapping on small screens. */
 .log-actions {
     display: flex;
     flex-wrap: wrap;
@@ -159,6 +170,7 @@ button:focus-visible {
     margin-top: 18px;
 }
 
+/* Reserve space for log output and make entries easy to scan. */
 .log-results {
     min-height: 180px;
 }
@@ -170,6 +182,7 @@ button:focus-visible {
 }
 
 @media (max-width: 700px) {
+    /* Stack log actions vertically on narrow screens. */
     .log-actions {
         flex-direction: column;
     }
@@ -177,6 +190,7 @@ button:focus-visible {
 
 
 
+/* Visually group the date-format option with the sorting controls. */
 .format-settings {
     margin-top: 22px;
     padding: 18px;
@@ -186,12 +200,14 @@ button:focus-visible {
     box-shadow: 0 4px 14px rgba(20, 30, 45, 0.08);
 }
 
+/* Date-format section heading. */
 .format-settings h3 {
     margin: 0;
     color: #202b3c;
     font-size: 19px;
 }
 
+/* Supporting explanation for the date grouping setting. */
 .format-description {
     margin: 6px 0 16px;
     color: #526174;
@@ -199,6 +215,7 @@ button:focus-visible {
     line-height: 1.5;
 }
 
+/* Label and field styling for the date format input. */
 .format-settings label {
     display: block;
     margin-bottom: 6px;
@@ -219,6 +236,7 @@ button:focus-visible {
     font: inherit;
 }
 
+/* Explain the date pattern tokens beneath the input. */
 .format-settings small {
     display: block;
     color: #526174;
@@ -228,6 +246,7 @@ button:focus-visible {
 
 
 
+/* Main operation layout: controls at left, results taking the remaining width. */
 .operation {
     display: grid;
     grid-template-columns: 360px minmax(0, 1fr);
@@ -236,6 +255,7 @@ button:focus-visible {
     align-items: stretch;
 }
 
+/* Shared card styling for operation controls and their corresponding results. */
 .controls, .results {
     padding: 16px;
     border: 1px solid #ccc;
@@ -250,6 +270,7 @@ button:focus-visible {
     margin: 8px 0;
 }
 
+/* Keep long file paths readable and allow result panels to scroll as needed. */
 .results {
     min-height: 150px;
     max-height: none;
@@ -257,6 +278,11 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
+/*
+    A later results rule intentionally layers a translucent panel background
+    over the shared card styling above; the repeated sizing keeps this panel's
+    scroll and content behavior explicit.
+*/
 .results {
     min-height: 150px;
     max-height: none;
@@ -266,10 +292,13 @@ button:focus-visible {
 }
 
 @media (max-width: 700px) {
+    /* Place controls above results instead of squeezing both columns. */
     .operation {
         grid-template-columns: 1fr;
     }
 }
+
+/* Reserve a small status-line area so the layout stays steady as timers update. */
 .timer {
     color: green;
     font-weight: bold;
@@ -277,6 +306,7 @@ button:focus-visible {
     min-height: 1.2em;
 }
 
+/* Bound log height and preserve line breaks in entries and long text. */
 .log-output {
     max-height: 300px;
     overflow: auto;
@@ -284,6 +314,7 @@ button:focus-visible {
     overflow-wrap: anywhere;
 }
 
+/* Later format-settings declarations refine the section's spacing and border. */
 .format-settings {
     margin: 0 0 24px;
     padding: 16px;
@@ -291,6 +322,7 @@ button:focus-visible {
     border-radius: 8px;
 }
 
+/* Refine the date input width and margins within its section. */
 .format-settings input {
     display: block;
     width: 100%;
@@ -299,6 +331,7 @@ button:focus-visible {
     margin: 8px 0;
 }
 
+/* Green primary actions start the corresponding file operation. */
 #organizeButton {
     background-color: #28a745;
     color: white;
@@ -312,6 +345,7 @@ button:focus-visible {
     background-color: #218838;
 }
 
+/* The flatten action uses the same primary-action color treatment. */
 #flattenButton {
     background-color: #28a745;
     color: white;
@@ -325,6 +359,7 @@ button:focus-visible {
     background-color: #218838;
 }
 
+/* Start the duplicate scan with the shared primary-action styling. */
 #findDuplicatesButton {
     background-color: #28a745;
     color: white;
@@ -338,6 +373,7 @@ button:focus-visible {
     background-color: #218838;
 }
 
+/* Red stop actions distinguish cancellation from starting an operation. */
 #stopOrganizeButton {
     background-color: #dc3545;
     color: white;
@@ -377,6 +413,7 @@ button:focus-visible {
     background-color: #b02a37;
 }
 
+/* Blue clear actions reset the inputs or output for each operation. */
 #clearsorterfolder {
     background-color: #1527ef;
     color: white;
@@ -416,6 +453,7 @@ button:focus-visible {
     background-color: #1527ef;
 }
 
+/* Activity-log actions use a distinct view color and the shared clear color. */
 #showLogButton {
     background-color: #17a2b8;
     color: white;
@@ -442,6 +480,7 @@ button:focus-visible {
     background-color: #1527ef;
 }
 
+/* Give duplicate-deletion choices a consistent compact button shape. */
 #deleteDuplicatesButton,
 #cancelDuplicateDeletionButton {
     border: 0;
@@ -453,6 +492,7 @@ button:focus-visible {
     cursor: pointer;
 }
 
+/* Deletion is destructive, so its action is styled as a warning. */
 #deleteDuplicatesButton {
     background-color: #dc3545;
 }
@@ -461,6 +501,7 @@ button:focus-visible {
     background-color: #b02a37;
 }
 
+/* Use a neutral color for backing out of duplicate deletion. */
 #cancelDuplicateDeletionButton {
     background-color: #6c757d;
 }
@@ -468,6 +509,5 @@ button:focus-visible {
 #cancelDuplicateDeletionButton:hover {
     background-color: #565e64;
 }
-
 
 

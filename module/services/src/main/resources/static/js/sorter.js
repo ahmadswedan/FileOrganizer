@@ -1,12 +1,20 @@
+/** Button that starts the file-sorting operation. */
 const organizeButton = document.getElementById("organizeButton");
+/** Button that requests stopping the active sorting operation. */
 const stopOrganizeButton = document.getElementById("stopOrganizeButton");
+/** Element that displays the sorting duration. */
 const sorterTimer = document.getElementById("sorterTimer");
+/** Element that displays sorting status and results. */
 const sorterResult = document.getElementById("sorterResult");
+/** List element that displays the names of sorted files. */
 const sorterFiles = document.getElementById("sorterFiles");
 
 let activeSorterTaskId = null;
 let stopSorterWasRequested = false;
 
+/**
+ * Starts sorting files and displays progress and results.
+ */
 organizeButton.addEventListener("click", async () => {
     const path = document.getElementById("sorterfolderPath").value.trim();
     const startedAt = performance.now();
@@ -40,7 +48,7 @@ organizeButton.addEventListener("click", async () => {
         );
 
         if (!startResponse.ok) {
-            throw new Error(await startResponse.text());
+            sorterResult.textContent = `Error. please check the path and server logs for more details.`;
         }
 
         const dataFormat = document.getElementById("sorterDataFormat").value.trim();
@@ -83,6 +91,9 @@ organizeButton.addEventListener("click", async () => {
     }
 });
 
+/**
+ * Sends a stop request for the active sorting task.
+ */
 stopOrganizeButton.addEventListener("click", async () => {
     if (!activeSorterTaskId) return;
 
@@ -96,7 +107,7 @@ stopOrganizeButton.addEventListener("click", async () => {
         );
 
         if (!response.ok) {
-            throw new Error(await response.text());
+            sorterResult.textContent = `Error. please check the path and server logs for more details.`;
         }
 
         stopSorterWasRequested = true;

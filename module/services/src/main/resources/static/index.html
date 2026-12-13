@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>File Organizer</title>
+
+    <!--
+        Load the shared stylesheet and the JavaScript files that power the page.
+        The defer attribute lets the browser finish parsing the HTML first; these
+        scripts then run in document order, so keep their current order intact.
+    -->
     <link rel="stylesheet" href="css/style.css">
     <script src="js/app.js" defer></script>
     <script src="js/sorter.js" defer></script>
@@ -13,6 +19,7 @@
 </head>
 <body>
 
+<!-- Introductory banner with the application logo and welcome message. -->
 <header class="page-header">
     <img class="brand-logo" src="files/log.png" alt="File Organizer">
     <div>
@@ -21,10 +28,15 @@
     </div>
 </header>
 
+<!--
+    File-sorting controls. The input, buttons, timer, and result elements have
+    IDs used by the page scripts; keep those IDs in sync if this markup changes.
+-->
 <div class="operation">
     <div class="controls">
         <h2>Folder to organize</h2>
         <label class="path-label" for="sorterfolderPath"></label>
+        <!-- The hint is associated with the path input for assistive technology. -->
         <p class="path-hint" id="sorterFolderHint">
             Enter the full path of the folder you want to organize.
         </p>
@@ -35,6 +47,11 @@
         <button id="stopOrganizeButton" type="button" hidden>Stop</button>
         <button id="clearsorterfolder" type="button">Clear</button>
         <p id="sorterTimer" class="timer"></p>
+
+        <!--
+            Users can choose a suggested date pattern or enter their own.
+            The required input is used to group organized files by date.
+        -->
         <section class="format-settings" aria-labelledby="sorterFormatTitle">
             <h3 id="sorterFormatTitle">Sorting date format</h3>
             <p class="format-description">Choose how files are grouped by date.</p>
@@ -60,12 +77,17 @@
         </section>
     </div>
 
+    <!-- Sorting status and the list of files reported by the sorting operation. -->
     <div class="results">
         <p id="sorterResult"></p>
         <ul id="sorterFiles"></ul>
     </div>
 </div>
 
+<!--
+    Folder-flattening controls. This operation moves files out of nested
+    subfolders; its status and file list are displayed alongside the controls.
+-->
 <div class="operation">
     <div class="controls">
         <h2>Folder to flatten</h2>
@@ -88,6 +110,10 @@
     </div>
 </div>
 
+<!--
+    Duplicate-file scan controls. The delete and cancel buttons are initially
+    hidden and can be revealed by the page scripts when deletion is available.
+-->
 <div class="operation">
     <div class="controls">
         <h2>Folder to scan</h2>
@@ -114,6 +140,10 @@
     </div>
 </div>
 
+<!--
+    Activity-log controls and output. The list is the target where recent log
+    entries are rendered; the adjacent paragraph can display status messages.
+-->
 <div class="operation log-operation">
     <div class="controls log-controls">
         <h2>Activity Log</h2>

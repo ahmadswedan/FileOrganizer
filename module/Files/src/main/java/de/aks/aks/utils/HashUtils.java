@@ -1,14 +1,27 @@
-package de.utils;
+package de.aks.aks.utils;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 public class HashUtils {
 
+    /**
+     * Calculates the SHA-256 hash of a file.
+     *
+     * @param file The file to hash.
+     * @return The lowercase hexadecimal SHA-256 hash.
+     * @throws IOException If the file cannot be read.
+     * @throws NoSuchAlgorithmException If the SHA-256 algorithm is unavailable.
+     */
     public static String sha256(Path file)
-            throws Exception {
+            throws IOException, NoSuchAlgorithmException {
+        if (file == null || !Files.exists(file) || !Files.isRegularFile(file)) {
+            throw new IOException("Invalid file: " + file);
+        }
 
         MessageDigest digest =
                 MessageDigest.getInstance(

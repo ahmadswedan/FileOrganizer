@@ -1,4 +1,4 @@
-package de.utils;
+package de.aks.aks.utils;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -14,6 +14,15 @@ import java.util.stream.Stream;
 @Slf4j
 public class FolderFlattener {
 
+    /**
+     * Moves files from all nested folders into the root folder and removes empty directories.
+     *
+     * @param root The folder to flatten.
+     * @param stopRequested Supplies whether processing should stop before the next file or directory.
+     * @return The paths of files successfully moved.
+     * @throws IOException If the directory tree cannot be traversed.
+     * @throws IllegalArgumentException If the root is not a directory.
+     */
     public List<String> flatten(Path root, BooleanSupplier stopRequested) throws IOException {
         List<String> flattenedFiles = new ArrayList<>();
         if (!Files.isDirectory(root)) {
@@ -38,6 +47,7 @@ public class FolderFlattener {
         }
 
         try (Stream<Path> directories = Files.walk(root)) {
+            log.info("Removing empty directories in: {}", root);
             directories.sorted(Comparator.reverseOrder())
                     .filter(Files::isDirectory)
                     .filter(dir -> !dir.equals(root))
@@ -46,6 +56,7 @@ public class FolderFlattener {
                             return;
                         }
                         try (Stream<Path> entries = Files.list(dir)) {
+                            log.debug("Checking directory for emptiness: {}", dir);
                             if (entries.findAny().isEmpty()) {
                                 Files.delete(dir);
                             }
