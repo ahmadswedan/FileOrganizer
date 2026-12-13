@@ -22,6 +22,11 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>de.aks</groupId>
+                <artifactId>FileOrganizer-Files</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
                 <version>4.2.0</version>
