@@ -32,6 +32,7 @@
         <fileSet>
             <directory>${project.basedir}/../../module/distribution/src/assembly/winservice</directory>
             <outputDirectory>winservice</outputDirectory>
+            <filtered>true</filtered>
             <includes>
                 <include>FileOrganizer.exe</include>
                 <include>FileOrganizer.xml</include>

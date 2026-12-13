@@ -31,7 +31,7 @@ mvn clean package
 The service JAR is created at:
 
 ```text
-module/services/target/FileOrganizer-services-1.0-SNAPSHOT.jar
+module/services/target/FileOrganizer-services-<version>.jar
 ```
 
 The Windows distribution ZIP is created under:
@@ -40,12 +40,23 @@ The Windows distribution ZIP is created under:
 module/distribution/target/
 ```
 
+## GitHub releases
+
+Push a version tag to create a GitHub Release with a Windows distribution ZIP and usage instructions:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Replace `v1.0.0` with the version you are releasing. The release page is `https://github.com/ahmadswedan/FileOrganizer/releases`; its latest-release shortcut is `https://github.com/ahmadswedan/FileOrganizer/releases/latest`. GitHub also provides source-code ZIP and TAR archives automatically.
+
 ## Run the application
 
 After building, start the application from the repository root:
 
 ```bash
-java -jar module/services/target/FileOrganizer-services-1.0-SNAPSHOT.jar
+java -jar module/services/target/FileOrganizer-services-<version>.jar
 ```
 
 Open the application in your browser:
