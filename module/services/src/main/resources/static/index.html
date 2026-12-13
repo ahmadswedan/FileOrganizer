@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>File Organizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+    <script src="js/sorter.js" defer></script>
+    <script src="js/flatt.js" defer></script>
+    <script src="js/duplicates.js" defer></script>
+    <script src="js/log.js" defer></script>
+</head>
+<body>
+
+<header class="page-header">
+    <img class="brand-logo" src="files/log.png" alt="File Organizer">
+    <div>
+        <h1>File Organizer</h1>
+        <p>Welcome to the File Organizer.</p>
+    </div>
+</header>
+
+<div class="operation">
+    <div class="controls">
+        <h2>Folder to organize</h2>
+        <label class="path-label" for="sorterfolderPath"></label>
+        <p class="path-hint" id="sorterFolderHint">
+            Enter the full path of the folder you want to organize.
+        </p>
+        <input id="sorterfolderPath" type="text"
+               aria-describedby="sorterFolderHint"
+               placeholder="C:\Users\Name\Documents">
+        <button id="organizeButton">Organize files</button>
+        <button id="stopOrganizeButton" type="button" hidden>Stop</button>
+        <button id="clearsorterfolder" type="button">Clear</button>
+        <p id="sorterTimer" class="timer"></p>
+        <section class="format-settings" aria-labelledby="sorterFormatTitle">
+            <h3 id="sorterFormatTitle">Sorting date format</h3>
+            <p class="format-description">Choose how files are grouped by date.</p>
+
+            <label for="sorterDataFormat">Date format</label>
+            <input id="sorterDataFormat"
+                   placeholder="Choose or enter a format"
+                   list="dateFormatOptions"
+                   aria-describedby="sorterFormatHint"
+                   required>
+
+            <datalist id="dateFormatOptions">
+                <option value="yyyy-MM-dd">
+                <option value="yyyy-MM">
+                <option value="yyyy">
+                <option value="dd-MM-yyyy">
+                <option value="yyyyMMdd">
+            </datalist>
+
+            <small id="sorterFormatHint">
+                yyyy = year, MM = month, dd = day. Example: yyyy-MM-dd.
+            </small>
+        </section>
+    </div>
+
+    <div class="results">
+        <p id="sorterResult"></p>
+        <ul id="sorterFiles"></ul>
+    </div>
+</div>
+
+<div class="operation">
+    <div class="controls">
+        <h2>Folder to flatten</h2>
+        <label for="flattenfolderPath"></label>
+        <p class="path-hint" id="flattenFolderHint">
+            Enter the folder path whose subfolders you want to flatten.
+        </p>
+        <input id="flattenfolderPath" type="text"
+               aria-describedby="flattenFolderHint"
+               placeholder="C:\Users\Name\Documents">
+        <button id="flattenButton">Flatten folder structure</button>
+        <button id="stopFlattenButton" type="button" hidden>Stop</button>
+        <button id="clearflattenfolder" type="button">Clear</button>
+        <p id="flattenTimer" class="timer"></p>
+    </div>
+
+    <div class="results">
+        <p id="flattenResult"></p>
+        <ul id="flattenFiles"></ul>
+    </div>
+</div>
+
+<div class="operation">
+    <div class="controls">
+        <h2>Folder to scan</h2>
+        <label for="findDuplicatesfolderPath"></label>
+        <p class="path-hint" id="findDuplicatesFolderHint">
+            Enter the folder path where you want to find duplicate files.
+        </p>
+        <input id="findDuplicatesfolderPath" type="text"
+               aria-describedby="findDuplicatesFolderHint"
+               placeholder="C:\Users\Name\Documents">
+        <button id="findDuplicatesButton">Find duplicates</button>
+        <button id="stopFindDuplicatesButton" type="button" hidden>Stop</button>
+        <button id="clearDuplicatesButton" type="button">Clear</button>
+        <p id="findDuplicatesTimer" class="timer"></p>
+        <section>
+            <button id="deleteDuplicatesButton" type="button" hidden>Delete duplicates</button>
+            <button id="cancelDuplicateDeletionButton" type="button" hidden>Cancel</button>
+        </section>
+    </div>
+
+    <div class="results">
+        <p id="findDuplicatesResult"></p>
+        <ul id="findDuplicatesFiles"></ul>
+    </div>
+</div>
+
+<div class="operation log-operation">
+    <div class="controls log-controls">
+        <h2>Activity Log</h2>
+        <p class="path-hint" id="logHint">
+            View recent activity or clear the log.
+        </p>
+        <div class="log-actions">
+            <button id="showLogButton" type="button">View log</button>
+            <button id="clearLogButton" type="button">Clear log</button>
+        </div>
+    </div>
+
+    <div class="results log-results">
+        <p id="logResult"></p>
+        <ul id="logOutput" class="log-output"></ul>
+    </div>
+</div>
+</body>
+</html>

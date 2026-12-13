@@ -1,0 +1,8 @@
+classpath:C:\Users\ahmad\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.2.0\spring-boot-starter-logging-4.2.0.jar	4741:1796596378955
+classpath:C:\Users\ahmad\.m2\repository\ch\qos\logback\logback-classic\1.6.6\logback-classic-1.6.6.jar	292546:1796596379041
+classpath:C:\Users\ahmad\.m2\repository\ch\qos\logback\logback-core\1.6.6\logback-core-1.6.6.jar	653899:1796596379156
+classpath:C:\Users\ahmad\.m2\repository\org\slf4j\slf4j-api\2.0.20\slf4j-api-2.0.20.jar	70255:1796596378276
+classpath:C:\Users\ahmad\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.26.1\log4j-to-slf4j-2.26.1.jar	24196:1796596378595
+classpath:C:\Users\ahmad\.m2\repository\org\apache\logging\log4j\log4j-api\2.26.1\log4j-api-2.26.1.jar	351428:1796596378682
+classpath:C:\Users\ahmad\.m2\repository\org\slf4j\jul-to-slf4j\2.0.20\jul-to-slf4j-2.0.20.jar	6345:1796596378879
+classpath:C:\Users\ahmad\.m2\repository\org\projectlombok\lombok\1.18.48\lombok-1.18.48.jar	2055065:1796589365457

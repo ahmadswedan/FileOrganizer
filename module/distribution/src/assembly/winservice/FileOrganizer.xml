@@ -1,0 +1,11 @@
+<service>
+  <id>FileOrganizer</id>
+  <name>FileOrganizer Service</name>
+  <description>Service for organizing files</description>
+
+  <executable>java.exe</executable>
+  <workingdirectory>..</workingdirectory>
+  <arguments>-DLOG_FILE=logs/file-organizer.log -DLOG_LEVEL=DEBUG -Dlogging.config=config/logback.xml -jar "jar\FileOrganizer-services-1.0-SNAPSHOT.jar" --spring.config.additional-location=file:config/</arguments>
+  <logpath>logs</logpath>
+  <log mode="roll"></log>
+</service>

@@ -1,0 +1,5 @@
+de\utils\DateSorter.class
+de\utils\DuplicateFinder.class
+de\utils\FileDateUtils.class
+de\utils\FolderFlattener.class
+de\utils\HashUtils.class
