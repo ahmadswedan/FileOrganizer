@@ -80,6 +80,12 @@ The application uses port `8080` by default and the `/fileOrganizer` context pat
 
 Use a test folder first and keep a backup of important files. Flattening moves files into one directory; files with the same name may replace one another. Sorting can also replace a file if a destination already contains a file with the same name.
 
+## License
+
+File Organizer is licensed under the Apache License 2.0. See [LICENSE](LICENSE)
+for the full license text and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
+for third-party components.
+
 ## Project structure
 
 ```text
