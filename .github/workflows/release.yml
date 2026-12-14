@@ -5,7 +5,13 @@ on:
     tags:
       - "v*"
       - "[0-9]*"
+      - "FileOrganizerV*"
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version, for example 1.0.0"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -25,7 +31,24 @@ jobs:
           cache: maven
 
       - name: Build Windows distribution
-        run: mvn --batch-mode --no-transfer-progress -Drevision="${GITHUB_REF_NAME#v}" clean package
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          if [ -n "$RELEASE_VERSION" ]; then
+            REVISION="$RELEASE_VERSION"
+          elif [[ "$GITHUB_REF_NAME" == FileOrganizerV* ]]; then
+            REVISION="${GITHUB_REF_NAME#FileOrganizerV}"
+          elif [[ "$GITHUB_REF_NAME" == v* ]]; then
+            REVISION="${GITHUB_REF_NAME#v}"
+          else
+            REVISION="$GITHUB_REF_NAME"
+          fi
+          if [[ ! "$REVISION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid release version: $REVISION"
+            exit 1
+          fi
+          mvn --batch-mode --no-transfer-progress "-Drevision=$REVISION" clean package
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
