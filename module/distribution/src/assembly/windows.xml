@@ -22,6 +22,15 @@
 
     <fileSets>
         <fileSet>
+            <directory>${project.basedir}/../../</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>LICENSE</include>
+                <include>NOTICE</include>
+                <include>THIRD-PARTY-NOTICES.md</include>
+            </includes>
+        </fileSet>
+        <fileSet>
             <directory>${project.basedir}/../../module/distribution/src/assembly/config</directory>
             <outputDirectory>config</outputDirectory>
             <includes>

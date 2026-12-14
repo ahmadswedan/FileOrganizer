@@ -14,6 +14,13 @@
         <module>module/pom</module>
         <module>module/distribution</module>
     </modules>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <properties>
         <revision>1.0.1-SNAPSHOT</revision>

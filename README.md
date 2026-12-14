@@ -45,11 +45,11 @@ module/distribution/target/
 Push a version tag to create a GitHub Release with a Windows distribution ZIP and usage instructions:
 
 ```bash
-git tag 1.0.0
-git push origin 1.0.0
+git tag FileOrganizerV1.0.0
+git push origin FileOrganizerV1.0.0
 ```
 
-Replace `v1.0.0` with the version you are releasing. Tags with or without the `v` prefix are supported. To publish an existing tag, open **Actions → Create release → Run workflow** and select that tag. The release page is `https://github.com/ahmadswedan/FileOrganizer/releases`; its latest-release shortcut is `https://github.com/ahmadswedan/FileOrganizer/releases/latest`. GitHub also provides source-code ZIP and TAR archives automatically.
+Replace `1.0.0` with the version you are releasing. Tags such as `1.0.0`, `v1.0.0`, and `FileOrganizerV1.0.0` are supported. The Windows ZIP is named `FileOrganizer-1.0.0-windows.zip`. To publish an existing tag, open **Actions → Create release → Run workflow** and select that tag. The release page is `https://github.com/ahmadswedan/FileOrganizer/releases`; its latest-release shortcut is `https://github.com/ahmadswedan/FileOrganizer/releases/latest`. GitHub also provides source-code ZIP and TAR archives automatically.
 
 ## Run the application
 
@@ -79,6 +79,12 @@ The application uses port `8080` by default and the `/fileOrganizer` context pat
 5. To delete duplicates, select **Delete duplicates** and confirm the prompt.
 
 Use a test folder first and keep a backup of important files. Flattening moves files into one directory; files with the same name may replace one another. Sorting can also replace a file if a destination already contains a file with the same name.
+
+## License
+
+File Organizer is licensed under the Apache License 2.0. See [LICENSE](LICENSE)
+for the full license text and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
+for third-party components.
 
 ## Project structure
 
